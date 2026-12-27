@@ -3,6 +3,12 @@
  * All rights reserved
  */
 
+/**
+ * @file    multi_button.h
+ * @brief   无 RTOS 依赖的按键状态机与事件识别（通用组件）
+ * @note    原版 Copyright (c) 2016 Zibin Zheng，MIT License。
+ *          本工程按 5 ms 节拍调用 button_ticks()，由 BSP/App 层注册回调。
+ */
 #ifndef _MULTI_BUTTON_H_
 #define _MULTI_BUTTON_H_
 

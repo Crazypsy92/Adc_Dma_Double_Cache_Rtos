@@ -9,7 +9,8 @@
  * @copyright MIT
  */
 
-#include "bsp_includes.h"
+#include "key_port.h"
+#include "main.h"
 
 /* 按键对象 */
 static Button KEY1;

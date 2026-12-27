@@ -2,8 +2,23 @@
  * @file freertos_task.c
  * @brief FreeRTOS 任务实现（ADC 双缓冲消费任务 + 菜单 UI 任务）
  */
-#include "bsp_includes.h"
+#include "freertos_task.h"
 
+#include "FreeRTOS.h"
+#include "task.h"
+#include "event_groups.h"
+#include "main.h"
+#include "adc_double_cache.h"
+#include "app_menu.h"
+#include "key_port.h"
+#include "vofa_plot.h"
+
+/*
+ * 任务资源预算（栈单位为 FreeRTOS 的 StackType_t，Cortex-M3 下 1 word = 4 B）：
+ *   adc_task : 优先级 3，1.0 KB 栈，只做整数平均/统计，及时消费 A/B 半区；
+ *   ui_task  : 优先级 2，1.5 KB 栈，菜单/OLED/按键/串口输出均可阻塞较久；
+ *   优先级顺序保证串口查询发送或 OLED 刷新不会拖慢 ADC 数据消费。
+ */
 #define ADC_TASK_STACK      256U   /* words, 1 KB */
 #define ADC_TASK_PRIORITY   3U     /* 高于 UI，避免半区数据来不及处理 */
 #define UI_TASK_STACK       384U   /* words, 1.5 KB（含菜单/printf 栈） */

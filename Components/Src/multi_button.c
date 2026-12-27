@@ -4,6 +4,12 @@
  */
 
 #include "multi_button.h"
+/**
+ * @file    multi_button.c
+ * @brief   按键状态机实现（通用组件，原版 MIT License）
+ * @details 非阻塞扫描：消抖、短按、长按和连续按事件在这里统一识别；
+ *          事件只在 button_ticks() 调用者的任务上下文中回调。
+ */
 
 // Macro for callback execution with null check
 #define EVENT_CB(ev)   do { if(handle->cb[ev]) handle->cb[ev](handle); } while(0)

@@ -5,7 +5,12 @@
  *          同时观察 PA0/PA1 两路电压波形。发送在 UI 任务中完成，ADC 任务优先级
  *          更高，串口等待期间仍可被 ADC 任务抢占，不会造成双缓冲丢块。
  */
-#include "bsp_includes.h"
+#include "vofa_plot.h"
+
+#include <stdio.h>
+#include "debug_uart.h"
+#include "delay.h"
+#include "adc_double_cache.h"
 
 static volatile uint8_t s_vofa_enabled = VOFA_PLOT_DEFAULT_ENABLED;
 static uint32_t s_vofa_last_ms;

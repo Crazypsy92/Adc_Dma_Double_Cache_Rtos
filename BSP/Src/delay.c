@@ -2,7 +2,7 @@
  * @file    delay.c
  * @brief   统一时间基准实现（FreeRTOS 工程版）
  */
-#include "bsp_includes.h"
+#include "delay.h"
 
 #define DWT_CYCCNT  (*(volatile uint32_t *)0xE0001004U)
 #define DWT_CTRL    (*(volatile uint32_t *)0xE0001000U)

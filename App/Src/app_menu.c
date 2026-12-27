@@ -9,8 +9,19 @@
  *            About       : MCU / RTOS / ADC / OLED 信息
  *          刷新策略：仅在 ADC 页以 100 ms 节流标脏，菜单 HAL 只刷变化页列。
  */
-#include "bsp_includes.h"
 #include "app_menu.h"
+
+#include <stdio.h>
+#include <stdbool.h>
+#include "main.h"
+#include "delay.h"
+#include "ec11_port.h"
+#include "multi_button.h"
+#include "oled.h"
+#include "free_menu.h"
+#include "menu_hal.h"
+#include "adc_double_cache.h"
+#include "vofa_plot.h"
 
 /* ===================== 绑定到菜单的业务参数 ===================== */
 static bool s_led_on = false;

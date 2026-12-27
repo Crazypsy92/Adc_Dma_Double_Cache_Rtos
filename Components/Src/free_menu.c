@@ -4,6 +4,11 @@
 */
 
 #include "free_menu.h"
+/**
+ * @file    free_menu.c
+ * @brief   菜单状态机与声明式控件实现（通用组件）
+ * @details 负责焦点/滚动/事件分发，并通过 menu_hal_* 原语输出到显示设备。
+ */
 
 Menu *hmenu = NULL;
 

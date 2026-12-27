@@ -11,7 +11,7 @@
 #ifndef __KEY_PORT_H_
 #define __KEY_PORT_H_
 
-#include "bsp_includes.h"
+#include <stdint.h>
 #include "multi_button.h"
 
 /**

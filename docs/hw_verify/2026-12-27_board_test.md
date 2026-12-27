@@ -80,7 +80,7 @@ Heap free: 5440 bytes
 
 ## 4. VOFA+ FireWater 波形输出验证
 
-新增 `BSP/Src/vofa_plot.c` 后重新编译、烧录并通过 OpenOCD `verify`。默认上电开启，
+新增 `App/Src/vofa_plot.c` 后重新编译、烧录并通过 OpenOCD `verify`。默认上电开启，
 每 100 ms 通过调试串口（默认 USART1 PA9/PA10，115200）发送一行
 `ch0_mv,ch1_mv`，VOFA+ 选 FireWater 引擎即可同时观察 PA0/PA1 电压曲线。
 

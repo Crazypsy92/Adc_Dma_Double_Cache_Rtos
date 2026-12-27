@@ -6,7 +6,12 @@
  *          - ISR 仅置 EventGroup 位（修正了参考工程 TC 误置 HALF 位的 bug）；
  *          - 数据平均/电压换算放在 ADC 任务里完成。
  */
-#include "bsp_includes.h"
+#include "adc_double_cache.h"
+
+#include <stdio.h>
+#include <string.h>
+#include "FreeRTOS.h"
+#include "task.h"
 
 adc_rtos_dev_t adc_double_sys;
 

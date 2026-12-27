@@ -1,4 +1,8 @@
 #include "oled_data.h"
+/**
+ * @file    oled_data.c
+ * @brief   OLED 字库和图标点阵数据（通用组件）
+ */
 
 /**
   * 数据存储格式：

@@ -5,9 +5,11 @@
  *            "ch0_mv,ch1_mv\n"
  *          ch0_mv/ch1_mv 分别为 PA0/PA1 最新块平均电压（mV，0..3300）。
  *          默认上电开启，可在 OLED 菜单 Control -> Vofa Plot 开关。
+ * @note   仅由 UI 任务调用；串口采用查询发送，会短暂占用 UI 任务，
+ *         但不会阻塞优先级更高的 ADC 消费任务。
  */
-#ifndef __VOFA_PLOT_H__
-#define __VOFA_PLOT_H__
+#ifndef PROJECT_APP_VOFA_PLOT_H
+#define PROJECT_APP_VOFA_PLOT_H
 
 #include <stdint.h>
 
@@ -33,4 +35,4 @@ void VofaPlot_SetEnabled(uint8_t enable);
 /** @brief 当前是否开启 */
 uint8_t VofaPlot_IsEnabled(void);
 
-#endif /* __VOFA_PLOT_H__ */
+#endif /* PROJECT_APP_VOFA_PLOT_H */

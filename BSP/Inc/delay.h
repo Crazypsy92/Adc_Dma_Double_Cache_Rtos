@@ -12,20 +12,14 @@
 /* 配置选项                                                           */
 /* ================================================================================== */
 
-/** @brief 1=启用 printf 串口重定向（USART2 PA2/PA3, 115200） */
+/** @brief 1=启用 printf 串口重定向（默认 USART1 PA9/PA10, 115200） */
 #define ENABLE_PRINTF_REDIRECT   1
 
-/** @brief 调试串口选择：1=USART1(PA9/PA10)，2=USART2(PA2/PA3)，默认与 CMake 工程一致用 USART1 */
-#ifndef DEBUG_UART_PORT
-#define DEBUG_UART_PORT 1
-#endif
-#if DEBUG_UART_PORT == 2
-#define huart_debug USART2
-#else
-#define huart_debug USART1
-#endif
-
-#include "bsp_includes.h"
+#include "main.h"
+#include "debug_uart.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include <stdint.h>
 
 /* ================================================================================== */
 /* 公共函数                                                           */

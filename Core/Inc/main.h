@@ -34,7 +34,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bsp_includes.h"
+/* Application headers are included by each .c file, not by main.h. */
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/

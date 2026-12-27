@@ -5,6 +5,11 @@
 
 #ifndef _FREE_MENU_H_
 #define _FREE_MENU_H_
+/**
+ * @file    free_menu.h
+ * @brief   菜单控件与状态机接口（通用组件，原版 free_menu V4.0.0 MIT License）
+ * @details 通过 menu_hal 的显示适配层解耦具体屏幕，不直接访问 MCU 外设。
+ */
 
 #include <stdio.h>
 #include <stdint.h>
